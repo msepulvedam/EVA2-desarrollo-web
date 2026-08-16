@@ -13,6 +13,22 @@ Permite registrar usuarios (con la clave cifrada), iniciar sesión mediante un t
 - **JWT (jsonwebtoken)** para la autenticación
 - **EJS** para las vistas
 
+## Justificación técnica de las decisiones
+
+**Framework — Express:** Se eligió Express, un microframework de Node.js liviano y muy usado, que permite organizar la aplicación con el patrón MVC (rutas, controladores y modelos) de forma clara. La pauta permitía usar un framework o microframework, y Express entrega el control necesario sin la complejidad de un framework más pesado.
+
+**ORM — Sequelize:** Se utilizó Sequelize como ORM para representar las tablas de la base de datos como modelos en JavaScript (Usuario y Proyecto). Esto evita escribir SQL a mano, reduce errores y hace el código más mantenible, cumpliendo el requisito de trabajar con un ORM.
+
+**Base de datos — MySQL:** Se usó MySQL según lo indicado en la pauta (base `desarrollo_software_1`, usuario `root`). Las credenciales se manejan mediante variables de entorno en un archivo `.env`, de modo que no queden expuestas dentro del código ni se suban al repositorio.
+
+**Autenticación — JWT:** Para la autenticación se usan JSON Web Tokens. Cuando el inicio de sesión es correcto, el servidor genera un token firmado con una clave secreta que el cliente debe enviar en cada petición protegida. Esto permite una autenticación sin estado (stateless), adecuada para una API.
+
+**Algoritmo de hash moderno — argon2 (argon2id):** Para cifrar las contraseñas se eligió argon2, específicamente la variante argon2id, que hoy es el algoritmo de hashing recomendado (ganador de la Password Hashing Competition). Es más resistente a ataques de fuerza bruta y por hardware (GPU) que algoritmos antiguos como MD5 o SHA. La contraseña nunca se guarda en texto plano: solo se almacena su hash, y en el login se comprueba con `argon2.verify`.
+
+**Middleware de autenticación:** Se implementó un middleware que valida el token JWT antes de permitir el acceso a las rutas protegidas (el CRUD de proyectos). Si el token es inválido o no viene, la petición se rechaza con un código 401. Además, el middleware extrae el id del usuario desde el token, lo que permite saber quién realiza cada acción.
+
+**CRUD de proyectos:** Se implementaron las operaciones completas (crear, listar, ver, actualizar y eliminar) sobre el modelo Proyecto, todas protegidas por el middleware. El campo `created_by` se obtiene automáticamente del usuario autenticado, por lo que el sistema registra quién creó cada proyecto.
+
 ## Requisitos previos
 
 - Node.js instalado
