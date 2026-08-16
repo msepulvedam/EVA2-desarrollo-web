@@ -1,0 +1,20 @@
+{
+  "name": "gestion-proyectos",
+  "version": "1.0.0",
+  "description": "Sistema de gestion de proyectos - Tech Solutions (Evaluacion U2 - Desarrollo de Software Web I)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Mauricio",
+  "license": "ISC",
+  "dependencies": {
+    "argon2": "^0.45.1",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.23.3",
+    "sequelize": "^6.37.8"
+  }
+}
